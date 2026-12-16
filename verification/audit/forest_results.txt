@@ -1,0 +1,14 @@
+Tangent checks: 18 rows, 72 discriminants and 216 coefficient inequalities
+  I min V coefficient = 27979/12500 min 2bU-(U' )^2 = 4083048191866321130981966151/156250000000000000000000000000000
+  II0 min V coefficient = 519/6250 min 2bU-(U' )^2 = 535117275777675827131309079/156250000000000000000000000000000
+  II1 min V coefficient = 43741/10000 min 2bU-(U' )^2 = 8288769005734846762991595551/2500000000000000000000000000000000
+  III min V coefficient = 3274/78125 min 2bU-(U' )^2 = 159380961067033348921790391/2441406250000000000000000000000
+Direct tests: 1135924 maximum dual ratio = 61/111
+  I 5 min transformed value = 23/15000 at (k,K,a,s,i,j) = (2, 1, 0, 0, 0, 0)
+  II0 2 min transformed value = 34503/100000 at (k,K,a,s,i,j) = (1, 0, 0, 0, 0, 0)
+  II1 2 min transformed value = 29979/50000 at (k,K,a,s,i,j) = (1, 0, 0, 0, 0, 0)
+  III 805640 min transformed value = 1074399689/49301925000 at (k,K,a,s,i,j) = (100, 61, 2, -4, 0, 0)
+  III(a=0, k<100) 168300 min transformed value = 383141/28453750 at (k,K,a,s,i,j) = (64, 40, 0, 0, 0, 0)
+  III(a=2, k<100) 161975 min transformed value = 274513/475300000 at (k,K,a,s,i,j) = (62, 44, 2, 0, 0, 6)
+Forest constants: eta = 114/961 bound in l.748 = 4709311/985986
+Pivotal numerator and central cost inequalities: passed

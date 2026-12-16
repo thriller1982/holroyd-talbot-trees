@@ -1,8 +1,27 @@
 # Intersecting families of independent sets in trees
 
-**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · Preprint v1.0.0 · 16 December 2026
+**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · Preprint and verification package v1.1.0 · 17 December 2026
 
-[English PDF, 63 pages](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [LaTeX source](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Zenodo DOI](https://doi.org/10.5281/zenodo.25297269) · [GitHub release](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.0.0)
+[English PDF, 63 pages](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [LaTeX source](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Version DOI](https://doi.org/10.5281/zenodo.25299202) · [GitHub release](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.1.0)
+
+**What changed in v1.1.0.** The 63-page English PDF and LaTeX source are byte-for-byte identical to [v1.0.0, first published on 16 December 2026](https://doi.org/10.5281/zenodo.25297269). This release adds nine independent Python checks, 3,111 integer witnesses and a review archive. The [series DOI](https://doi.org/10.5281/zenodo.25297268) links the versions.
+
+## Run the verification
+
+From the repository root or the extracted [release ZIP](https://github.com/thriller1982/holroyd-talbot-trees/releases/download/v1.1.0/holroyd-talbot-trees-v1.1.0.zip), use Python 3.10 or later with assertions enabled.
+
+~~~sh
+python -B verification/verify_all.py
+~~~
+
+All **9/9 scripts passed** using only the Python standard library. The checks cover the finite claims of all **11 pseudocode blocks**, including more than 12 million exact integer or rational comparisons and the replay of **3,111 integer witnesses**. For the separation step, the checker proves infeasibility from the multipliers directly, without retracing the simplex pivots.
+
+| Material | Where to start |
+| --- | --- |
+| Manuscript | [PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [TeX](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Original prompt](holroyd_talbot_prompt.txt) |
+| Reproduction | [Verification guide and line-by-line index](verification/README.md) · [Runner](verification/verify_all.py) · [Integer witnesses](verification/changes_witnesses.jsonl) |
+| Review | [P0 report](verification/audit/REFEREE-REPORT.md) · [Four supporting reviews and eight reference logs](verification/audit/) |
+| Integrity and attribution | [File checksums](SHA256SUMS.txt) · [Citation metadata](CITATION.cff) · [Documentation license](LICENSE-DOCS.md) · [Software license](LICENSE) |
 
 ## Abstract
 
@@ -46,20 +65,22 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-err
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build LaTeX/IntersectingIndependentSetsInTrees.tex
 ~~~
 
-The second pass resolves the table of contents and cross-references. Open [the archived PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) or compare it with the copy in `build/`. The release build used MiKTeX pdfTeX 1.40.28. PDF timestamps and TeX installations can change the bytes of a local rebuild.
+The second pass resolves the table of contents and cross-references. Open [the archived PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) or compare it with the copy in `build/`. The original v1.0.0 build used MiKTeX pdfTeX 1.40.28. Version v1.1.0 reuses that PDF without rebuilding it. PDF timestamps and TeX installations can change the bytes of a local rebuild.
 
 ## Integrity checks
 
-The [release downloads](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.0.0) include a standalone PDF, TeX file, ZIP and checksum file. Save the four files in one directory and run `sha256sum -c SHA256SUMS.txt` there to check the three downloads. Use a separate directory for extraction. Inside the extracted ZIP the [internal manifest](SHA256SUMS.txt) covers every other file in the archive. Run the same command there to check those files. In PowerShell, `Get-FileHash -Algorithm SHA256` computes a file's digest.
+The [release downloads](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.1.0) include a standalone PDF, TeX file, ZIP and checksum file. Save the four files in one directory and run `sha256sum -c SHA256SUMS.txt` there to check the three downloads. Use a separate directory for extraction. Inside the extracted ZIP the [internal manifest](SHA256SUMS.txt) covers every other file in the archive. Run the same command there to check those files. In PowerShell, `Get-FileHash -Algorithm SHA256` computes a file's digest.
 
 ## AI collaboration and review status
 
 AI assistance extended to developing mathematical arguments and drafting the English LaTeX manuscript. The [original prompt](holroyd_talbot_prompt.txt) records the problem, the requested exploration of independent approaches, and the instructions for adversarial checking. It documents what was requested. It provides no independent evidence that the proof is correct.
 
-The release process added the author, ORCID and date to the manuscript and left the proof text unchanged. It checked the PDF build, cross-references and file integrity. The finite arithmetic checks appear as pseudocode in the paper. No standalone verification script accompanied this manuscript. This release has not undergone an independent mathematical audit, and the arithmetic checks were not independently rerun during packaging.
+The independent P0 review reports no category A (fatal error), B (substantial gap) or C (local mathematical correction) findings. It recommends two optional clarifications about terminal counts and the coupling of continuations. The [verification guide](verification/README.md) preserves the original D1 and D2 wording and explains how to reconstruct the unsigned review input from the published TeX.
+
+The numerical replay checks finite claims. The P0 report is a review of the submitted argument, and its conclusions remain open to scrutiny. No Lean 4 formalization has been completed. We welcome independent peer review of the reasoning, the numerical specifications and their implementations.
 
 ## Citation and licenses
 
-Liu, Qingyong (2026). *Intersecting families of independent sets in trees* (v1.0.0) [Preprint]. Zenodo. [10.5281/zenodo.25297269](https://doi.org/10.5281/zenodo.25297269). See [CITATION.cff](CITATION.cff) for citation metadata.
+Liu, Qingyong (2026). *Intersecting families of independent sets in trees* (v1.1.0) [Preprint]. Zenodo. [10.5281/zenodo.25299202](https://doi.org/10.5281/zenodo.25299202). See [CITATION.cff](CITATION.cff) for citation metadata.
 
-The paper, its LaTeX source, the prompt and the documentation are available under [CC BY 4.0](LICENSE-DOCS.md). The [MIT license](LICENSE) applies to standalone software.
+The paper, its LaTeX source, the prompt, the audit materials and the documentation are available under [CC BY 4.0](LICENSE-DOCS.md). The [MIT license](LICENSE) covers the Python scripts.

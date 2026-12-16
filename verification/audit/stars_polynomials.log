@@ -1,0 +1,18 @@
+nu=0 signed coefficients 1600 zeros 0 finite cases 246 least transform 1912643/224750000 at (19, 12)
+nu=4 signed coefficients 1600 zeros 0 finite cases 10 least transform 253584641/112375000 at (28, 3)
+d=2,j=0 signed coefficients 2304 zeros 0 finite cases 262 least transform 118123/1430000 at (9, 5)
+d=2,j=1 signed coefficients 2304 zeros 0 finite cases 246 least transform 4057/182000 at (9, 6)
+d=3,j=0 signed coefficients 4096 zeros 0 finite cases 262 least transform 447/10000 at (9, 5)
+d=3,j=1 signed coefficients 4096 zeros 0 finite cases 246 least transform 402559/10010000 at (9, 6)
+d=4,j=0 signed coefficients 6400 zeros 0 finite cases 262 least transform 8549/385000 at (9, 6)
+d=4,j=1 signed coefficients 6400 zeros 0 finite cases 246 least transform 32464/625625 at (9, 6)
+d=5,j=0 signed coefficients 9216 zeros 0 finite cases 250 least transform 4423/770000 at (9, 6)
+d=5,j=1 signed coefficients 9216 zeros 0 finite cases 246 least transform 133041/2431000 at (10, 7)
+Total coefficients: 47232 finite cases: 2276
+row 1 rank > 33131059525/1141025152 Q < 1275464/1550625
+row 2 rank > 17351593135/246837618 Q < 33413/40750
+row 3 rank > 19897553180/249488673 Q < 2023369/2468000
+row 4 rank > 20402162425/253400734 Q < 1021751/1246250
+row 5 rank > 2549076875/32157123 Q < 256219/312500
+Final d=1 expression d0-d1/r+d2/r^2: 182715393/76542500000 559572750105489/3827125000000000 -40170345141/7654250000000
+All truncated-series tests passed.

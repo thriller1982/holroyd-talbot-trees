@@ -6,11 +6,15 @@ authors:
   - family-names: "Liu"
     given-names: "Qingyong"
     orcid: "https://orcid.org/0009-0005-9968-512X"
-version: "1.0.0"
-date-released: 2026-12-16
+version: "1.1.0"
+date-released: 2026-12-17
 repository-code: "https://github.com/thriller1982/holroyd-talbot-trees"
-url: "https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.0.0"
-doi: "10.5281/zenodo.25297269"
+url: "https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.1.0"
+doi: "10.5281/zenodo.25299202"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25297268"
+    description: "Concept DOI for all versions"
 preferred-citation:
   type: generic
   title: "Intersecting families of independent sets in trees"
@@ -19,8 +23,8 @@ preferred-citation:
       given-names: "Qingyong"
       orcid: "https://orcid.org/0009-0005-9968-512X"
   year: 2026
-  version: "1.0.0"
+  version: "1.1.0"
   publisher:
     name: "Zenodo"
-  doi: "10.5281/zenodo.25297269"
-  url: "https://zenodo.org/records/25297269"
+  doi: "10.5281/zenodo.25299202"
+  url: "https://zenodo.org/records/25299202"

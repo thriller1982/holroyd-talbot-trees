@@ -1,0 +1,11 @@
+R2 at r=22: [0.0011103996, 3/2500), R4 lower bounds: 28.77862 69.92346 79.38517 80.15095 78.91239
+R2 at r=29: [0.0000357348, 1/20000), R4 lower bounds: 29.02548 70.28007 79.73799 80.49832 79.25455
+R1: link and rank threshold >61 passed.
+P1, I2, paired prefix tail and J8 scalar tests passed.
+r=4 endpoint activations and prefix gain passed.
+r=4 minima (F, high, low for d>=1): 33.99891598 2.20252213 29.35391598
+Slopes 0:0.01:2.50, interval comparisons: 927 plus 18 d=0 cases.
+high minimum score / target >= 1.10126106, at r=4, d=1, lower
+low minimum score / target >= 1.72670094, at r=4, d=2, lower
+F minimum score / target >= 1.06246612, at r=4, d=4, lower
+PASS

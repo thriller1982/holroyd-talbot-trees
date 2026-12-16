@@ -1,0 +1,7 @@
+F1/D1: max <= 0.4852177849 < 0.486, z=181, vertex/edge=1-3, tests=736
+F1/D2: max <= 0.4855719067 < 0.486, z=165, vertex/edge=2, tests=736
+F2/D1: max <= 0.4696419204 < 0.470, z=151, vertex/edge=1, tests=628
+F2/D2: max <= 0.4645358190 < 0.465, z=131, vertex/edge=2, tests=628
+F3+C: max <= 0.9692088939 < 0.975, z=1, vertex/edge=3, tests=1024
+F4+C: max <= 0.8971691100 < 0.905, z=1, vertex/edge=4, tests=1024
+PASS
