@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the archived preprint using the preferred citation below."
+title: "Intersecting families of independent sets in trees"
+type: software
+authors:
+  - family-names: "Liu"
+    given-names: "Qingyong"
+    orcid: "https://orcid.org/0009-0005-9968-512X"
+version: "1.0.0"
+date-released: 2026-12-16
+repository-code: "https://github.com/thriller1982/holroyd-talbot-trees"
+url: "https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.0.0"
+doi: "10.5281/zenodo.25297269"
+preferred-citation:
+  type: generic
+  title: "Intersecting families of independent sets in trees"
+  authors:
+    - family-names: "Liu"
+      given-names: "Qingyong"
+      orcid: "https://orcid.org/0009-0005-9968-512X"
+  year: 2026
+  version: "1.0.0"
+  publisher:
+    name: "Zenodo"
+  doi: "10.5281/zenodo.25297269"
+  url: "https://zenodo.org/records/25297269"
