@@ -1,6 +1,8 @@
-# Independent verification of the finite claims
+# Reproducing the finite checks
 
-This package accompanies [*Intersecting families of independent sets in trees*](../LaTeX/IntersectingIndependentSetsInTrees.pdf) by Qingyong Liu. Version [v1.1.0](https://doi.org/10.5281/zenodo.25299202) adds reproducible checks and the P0 review to the [first release](https://doi.org/10.5281/zenodo.25297269). The 63-page PDF and its [TeX source](../LaTeX/IntersectingIndependentSetsInTrees.tex) retain every byte of v1.0.0.
+This package accompanies Qingyong Liu’s [*Intersecting families of independent sets in trees*](../LaTeX/IntersectingIndependentSetsInTrees.pdf). [Version 1.1.1](https://doi.org/10.5281/zenodo.25363673) retains the [TeX source](../LaTeX/IntersectingIndependentSetsInTrees.tex) and PDF from [v1.0.0](https://doi.org/10.5281/zenodo.25297269).
+
+The five reports in [v1.1.0](https://doi.org/10.5281/zenodo.25299202) document an AI-assisted internal review. They do not constitute independent human peer review. See the [English verification notes](VERIFICATION-NOTES.md) for what the scripts check, what remains to be reviewed and two optional clarifications.
 
 ## Run all nine checks
 
@@ -14,7 +16,7 @@ From inside this directory, run `python -B verify_all.py`. To replay only the in
 
 [The runner](verify_all.py) launches each check in a separate process with the current Python executable and `-B -I -S`. This disables bytecode writes, isolates the interpreter and skips site initialization. It prints each check's output, then a table of exit codes and elapsed seconds. A failed check gives the runner a nonzero exit code. Avoid `-O`, `-OO` and `PYTHONOPTIMIZE` because the checks use assertions.
 
-The release test used a fresh CPython 3.12.16 environment with no installed distributions. All nine scripts returned 0 from both working directories. The eight saved outputs matched after normalizing line endings and trimming surrounding whitespace. The counts for the remaining script matched the spectral review. Times vary by machine.
+The release test used a fresh CPython 3.12.16 environment with no installed distributions. All nine scripts returned 0. The eight saved outputs matched after normalizing line endings and trimming surrounding whitespace. The counts for the remaining script matched the values in the verification notes. Times vary by machine.
 
 ## Eleven pseudocode blocks
 
@@ -31,7 +33,7 @@ The links use one-based line numbers in the distributed TeX, including the openi
 | 7 · [4796–4826](../LaTeX/IntersectingIndependentSetsInTrees.tex#L4796-L4826) | [verify_pair.py](verify_pair.py) · [output](audit/pair_results.txt) | Lines 4655–4832. Builds four depth-eight probability trees and tests six strict bounds using vertices and edge intersections. |
 | 8 · [5286–5304](../LaTeX/IntersectingIndependentSetsInTrees.tex#L5286-L5304) | [verify_changes.py](verify_changes.py) · [output](audit/changes_results.txt) | Lines 5199–5371. Reconstructs 768 moment columns and visits 6,371 nodes over 13 inputs. The cut ordering excludes 81 nodes. |
 | 9 · [5324–5339](../LaTeX/IntersectingIndependentSetsInTrees.tex#L5324-L5339) | [verify_changes.py](verify_changes.py) · [witnesses](changes_witnesses.jsonl) | Checks the separation condition for each of the 3,111 witness leaves directly by integer arithmetic. See the certificate argument below. |
-| 10 · [5627–5647](../LaTeX/IntersectingIndependentSetsInTrees.tex#L5627-L5647) | [spectrum_factors.py](spectrum_factors.py) · [review and counts](audit/spectrum_review.md) | Lines 5567–5647 and auxiliary margins. Checks 10,550,810 comparisons for $61\le s<400$ with no ties, 294,500 grid comparisons, 98 further cases and tail bounds. |
+| 10 · [5627–5647](../LaTeX/IntersectingIndependentSetsInTrees.tex#L5627-L5647) | [spectrum_factors.py](spectrum_factors.py) · [expected counts](VERIFICATION-NOTES.md) | Lines 5567–5647 and auxiliary margins. Checks 10,550,810 comparisons for $61\le s<400$ with no ties, 294,500 grid comparisons, 98 further cases and tail bounds. |
 | 11 · [5891–5913](../LaTeX/IntersectingIndependentSetsInTrees.tex#L5891-L5913) | [spectrum_boxes.py](spectrum_boxes.py) · [output](audit/spectrum_boxes.log) | Lines 5823–5933. Checks rational intervals and midpoint estimates for (G10) and (G11). The node counts are 1,282 and 11,876, with maximum depths 11 and 17. |
 
 Four disjoint counts alone give **12,028,466 exact integer or rational checks**. These comprise 1,135,924 direct forest cases, 47,232 coefficient tests, 10,550,810 spectral comparisons and 294,500 spectral grid tests. This lower bound excludes the integer witnesses and all other checks. The counts measure finite tests. A single test can cover many trees.
@@ -48,20 +50,20 @@ $$
 
 The masses contribute at least the minimum of the $v_j$ over $J$. The ordinary variables can reduce this by at most the displayed penalty. The weighted row sum is therefore positive, contradicting feasibility. The checker clears denominators before comparing integers.
 
-The audit used floating-point optimization to discover candidate multipliers. Block 9 is covered by checking the resulting separation inequalities directly. Replaying a simplex pivot sequence or its fallback enumeration is unnecessary for that test. The distributed copy of `verify_changes.py` omits the original optional NumPy search and write mode, rejects duplicate keys, and checks the witness count. Its mathematical validation and subdivision rules are unchanged. The other eight scripts, the witness data and the eight reference logs are byte-identical to the audit inputs.
+The original search used floating-point optimization to discover candidate multipliers. Block 9 is covered by checking the resulting separation inequalities directly. Replaying a simplex pivot sequence or its fallback enumeration is unnecessary for that test. The distributed copy of `verify_changes.py` omits the original optional NumPy search and write mode, rejects duplicate keys, and checks the witness count. Its mathematical validation and subdivision rules are unchanged. The other eight scripts, the witness data and the eight reference logs are byte-identical to the original input files.
 
 ## Which manuscript was checked?
 
-The original P0 audit used the unsigned TeX. Only lines 9 and 10 differ from the published TeX, which fills in the author, ORCID and date. The mathematical body, line numbering and all 11 blocks agree. These hashes distinguish the review input from the two identical public versions.
+The AI-assisted internal review used the unsigned TeX. Only lines 9 and 10 differ from the published TeX, which fills in the author, ORCID and date. The mathematical body, line numbering and all 11 blocks agree. These hashes distinguish the review input from the identical manuscripts in all three releases.
 
 | Material | SHA-256 |
 | --- | --- |
-| Published TeX, both versions | `3e7a1d82bbd1868bb21d739dfd2e6a1246db80210e6a92077b609f7327994cb8` |
-| Published PDF, both versions | `a83cec0e5ccd2bc4ed1146b3d91e42c260bfa87679cd63524cce8b47f53a74b7` |
+| Published TeX, all versions | `3e7a1d82bbd1868bb21d739dfd2e6a1246db80210e6a92077b609f7327994cb8` |
+| Published PDF, all versions | `a83cec0e5ccd2bc4ed1146b3d91e42c260bfa87679cd63524cce8b47f53a74b7` |
 | Unsigned TeX used in the audit | `f14e76a32400aafe20dfb8e123e57199bda85050a7e3c5e7f81aa77e15b6e640` |
 | Bytes following `\begin{document}` through EOF, all three TeX copies | `fd5111231592136429312b66b23d659e81ac00066bd9ec38b66a60dedfbab52e` |
 
-To reconstruct the audit input in memory, run the following Python from the repository root. This leaves both files untouched.
+To reconstruct the review input in memory, run the following Python from the repository root. This leaves both files untouched.
 
 ~~~python
 from hashlib import sha256
@@ -73,22 +75,3 @@ lines[8:10] = [b"\\author{}\n", b"\\date{}\n"]
 print(sha256(b"".join(lines)).hexdigest())
 print(sha256(tex.split(rb"\begin{document}", 1)[1]).hexdigest())
 ~~~
-
-## Review archive and two optional clarifications
-
-The [P0 report](audit/REFEREE-REPORT.md) and its four supporting reviews are in Chinese. The reviews cover [forests and prefixes](audit/forest_review.md), [stars and supports](audit/stars_review.md), [rank transitions and contractions](audit/transition_review.md), and [exterior algebra and spectral estimates](audit/spectrum_review.md). Release edits explain the two source hashes, update links and commands, and distinguish witness discovery from replay. The report's two original D paragraphs are reproduced verbatim below.
-
-**D1.** Extend the terminal count by zero for $I>p$. The defining set is empty in that range.
-
-**D2.** When the smaller failure quota is reached, the initial run of further successes can still be coupled under both laws using the prefix formula with $j=b$. Only after this run does the smaller-quota string have an all-failure continuation.
-
-<details>
-<summary>Original wording of D1 and D2 from the P0 report</summary>
-
-**D1　末段计数的定义域，第 1679–1682、1725–1729、1765–1767 行。** 首次定义 \(b_I(L)\) 时限于 \(I\le p\)，一般性陈述后面又约定负下标二项式为零。建议把 \(I>p\) 时的 \(b_I(L)=0\) 也写出。因为 \(\ell(C)\le p\)，这是原集合定义的直接延伸。第 6 节实际调用均在原定义域内。
-
-**D2　改变失败配额后的续串，第 3584–3589、3602–3610、4214–4220 行。** 仅说两种分布在首次耗尽较小配额前一致，容易使人误以为一到第 \(b\) 次失败就立即全补失败。实际均匀串可能还有一段连续成功。设此时已有 \(i\) 次成功。对每个 \(0\le p\le k-i\)，指定此前的前缀且随后至少有 \(p\) 次连续成功，其质量仍由第 3584–3589 行带 \(j=b\) 的公式给出。因此两种配额下这段连续成功次数具有相同分布，可以一并耦合。此后小配额串只剩失败，是最晚的续串，大配额的累计质量只会更大。建议在第 4217 行后补这一句推导。原稿已有足以推出结论的恒等式，(T5) 及其小秩误差界无需更改。
-
-</details>
-
-The report records no A, B or C findings. These scripts verify finite claims and certificates. The algebraic and combinatorial arguments still require mathematical review. No Lean 4 formalization is included. Independent checks and corrections are welcome.
