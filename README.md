@@ -1,16 +1,31 @@
 # Intersecting families of independent sets in trees
 
-**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · Preprint and verification package v1.1.1 · 18 December 2026
+**Qingyong Liu** · [ORCID 0009-0005-9968-512X](https://orcid.org/0009-0005-9968-512X) · Preprint and verification package v1.2.0 · 19 December 2026
 
-[English PDF, 63 pages](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [LaTeX source](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Version DOI](https://doi.org/10.5281/zenodo.25363673) · [GitHub release](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.1.1)
+[English PDF, 63 pages](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [LaTeX source](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Version DOI](https://doi.org/10.5281/zenodo.25402713) · [GitHub release](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.2.0)
 
-**What changed in v1.1.1.** The five Chinese reports in [v1.1.0](https://doi.org/10.5281/zenodo.25299202) came from an AI-assisted internal review. They do not constitute independent human peer review. This edition replaces them with [English verification notes](verification/VERIFICATION-NOTES.md) and retains the original checkers, certificates and eight reference logs.
+**New in v1.2.0.** This edition adds a [Lean 4.37.0 formalization](Lean/README.md) of the theorem on page 1. For a finite tree and a positive integer r with 2r ≤ μ(T), some full star has maximum size among all intersecting families of independent r-sets. Here μ(T) is the smallest size of a maximal independent set. The bound includes equality in the rank restriction. It does not classify the maximizing families.
+
+**Earlier editions.** The five Chinese reports in [v1.1.0](https://doi.org/10.5281/zenodo.25299202) came from an AI-assisted internal review. They do not constitute independent human peer review. [Version 1.1.1](https://doi.org/10.5281/zenodo.25363673) replaced them with [English verification notes](verification/VERIFICATION-NOTES.md) and retained the original checkers, certificates and eight reference logs.
 
 The paper has not changed. Its PDF and TeX are byte-for-byte identical to [v1.0.0, first published on 16 December 2026](https://doi.org/10.5281/zenodo.25297269). The [series DOI](https://doi.org/10.5281/zenodo.25297268) links all versions.
 
-## Run the verification
+## Check the Lean theorem
 
-From the repository root or the extracted [release ZIP](https://github.com/thriller1982/holroyd-talbot-trees/releases/download/v1.1.1/holroyd-talbot-trees-v1.1.1.zip), use Python 3.10 or later with assertions enabled.
+From the repository root, with elan installed, run
+
+```sh
+cd Lean
+lake exe cache get
+lake build Solution Challenge
+lake env lean -DwarningAsError=true Solution.lean
+```
+
+[The proof](Lean/HTTrees/TreeHolroydTalbot.lean) checks its finite certificates in Lean. The [comparison statement](Lean/Challenge.lean) quantifies over all maximal independent sets. [The solution](Lean/Solution.lean) proves `HTTrees.Palomar.optimalStar` using the equivalent minimum-size condition. See the [Lean guide](Lean/README.md) for lower-memory replay and [formalization metadata](Lean/formalization.yaml) for provenance.
+
+## Run the separate Python verification
+
+From the repository root or the extracted [release ZIP](https://github.com/thriller1982/holroyd-talbot-trees/releases/download/v1.2.0/holroyd-talbot-trees-v1.2.0.zip), use Python 3.10 or later with assertions enabled.
 
 ~~~sh
 python -B verification/verify_all.py
@@ -23,7 +38,7 @@ All **9/9 scripts passed** using only the Python standard library. The checks co
 | Manuscript | [PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) · [TeX](LaTeX/IntersectingIndependentSetsInTrees.tex) · [Original prompt](holroyd_talbot_prompt.txt) |
 | Reproduction | [Verification guide and line-by-line index](verification/README.md) · [Runner](verification/verify_all.py) · [Integer witnesses](verification/changes_witnesses.jsonl) |
 | Verification notes | [Scope, checks and clarifications D1 and D2](verification/VERIFICATION-NOTES.md) · [Eight reference logs](verification/audit/) |
-| Integrity and attribution | [File checksums](SHA256SUMS.txt) · [Citation metadata](CITATION.cff) · [Documentation license](LICENSE-DOCS.md) · [Software license](LICENSE) |
+| Integrity and attribution | [File checksums](SHA256SUMS.txt) · [Citation metadata](CITATION.cff) · [Documentation license](docs/paper-rights.md) · [Software license](LICENSE) |
 
 ## Abstract
 
@@ -67,20 +82,20 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-err
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=build LaTeX/IntersectingIndependentSetsInTrees.tex
 ~~~
 
-The second pass resolves the table of contents and cross-references. Open [the archived PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) or compare it with the copy in `build/`. The original v1.0.0 build used MiKTeX pdfTeX 1.40.28. Version v1.1.1 reuses that PDF without rebuilding it. PDF timestamps and TeX installations can change the bytes of a local rebuild.
+The second pass resolves the table of contents and cross-references. Open [the archived PDF](LaTeX/IntersectingIndependentSetsInTrees.pdf) or compare it with the copy in `build/`. The original v1.0.0 build used MiKTeX pdfTeX 1.40.28. Version v1.2.0 reuses that PDF without rebuilding it. PDF timestamps and TeX installations can change the bytes of a local rebuild.
 
 ## Integrity checks
 
-The [release downloads](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.1.1) include a standalone PDF, TeX file, ZIP and checksum file. Save the four files in one directory and run `sha256sum -c SHA256SUMS.txt` there to check the three downloads. Use a separate directory for extraction. Inside the extracted ZIP the [internal manifest](SHA256SUMS.txt) covers every other file in the archive. Run the same command there to check those files. In PowerShell, `Get-FileHash -Algorithm SHA256` computes a file's digest.
+The [release downloads](https://github.com/thriller1982/holroyd-talbot-trees/releases/tag/v1.2.0) include a standalone PDF, TeX file, ZIP, verification report and checksum file. Save the five files in one directory and run `sha256sum -c SHA256SUMS.txt` there to check the four downloads. Use a separate directory for extraction. Inside the extracted ZIP the [internal manifest](SHA256SUMS.txt) covers every other file in the archive. Run the same command there to check those files. In PowerShell, `Get-FileHash -Algorithm SHA256` computes a file's digest.
 
 ## AI use and review status
 
 AI tools assisted in developing the argument, drafting the manuscript and preparing the verification scripts. The [original prompt](holroyd_talbot_prompt.txt) documents the research instructions. AI also assisted with the internal review and the preparation of these notes. The term “independent” in the earlier reports referred to a separate examination of the manuscript and a recomputation of finite claims. The reports provide no external referee endorsement.
 
-A successful run confirms that the programmed tests pass. Readers still need to check the mathematical reductions and whether the programs implement the intended statements. There is no Lean 4 formalization. Independent human review of the proposed proof and code is welcome.
+A successful run confirms that the programmed tests pass. Readers still need to check the mathematical reductions and whether the programs implement the intended statements. The Lean development checks the theorem separately. AI tools also assisted with the formalization and release preparation. Independent human review of the proposed proof and code is welcome.
 
 ## Citation and licenses
 
-Liu, Qingyong (2026). *Intersecting families of independent sets in trees* (v1.1.1) [Preprint]. Zenodo. [10.5281/zenodo.25363673](https://doi.org/10.5281/zenodo.25363673). See [CITATION.cff](CITATION.cff) for citation metadata.
+Liu, Qingyong (2026). *Intersecting families of independent sets in trees* (v1.2.0) [Preprint]. Zenodo. [10.5281/zenodo.25402713](https://doi.org/10.5281/zenodo.25402713). See [CITATION.cff](CITATION.cff) for citation metadata.
 
-The paper, its LaTeX source, the prompt, the verification materials and the documentation are available under [CC BY 4.0](LICENSE-DOCS.md). The [MIT license](LICENSE) covers the Python scripts.
+The paper, its LaTeX source, the prompt, the verification materials and the documentation are available under [CC BY 4.0](docs/paper-rights.md). The [MIT license](LICENSE) covers the Lean and Python code.

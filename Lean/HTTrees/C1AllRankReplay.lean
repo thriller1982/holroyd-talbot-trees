@@ -1,0 +1,215 @@
+module
+
+public import HTTrees.TreeAllRankAssembly
+public import HTTrees.C1PreparedRank62
+public import HTTrees.C1PreparedRank63
+public import HTTrees.C1PreparedRank64
+public import HTTrees.C1PreparedRank65
+public import HTTrees.C1PreparedRank66
+public import HTTrees.C1PreparedRank67
+public import HTTrees.C1PreparedRank68
+public import HTTrees.C1PreparedRank69
+public import HTTrees.C1PreparedRank70
+public import HTTrees.C1PreparedRank71
+public import HTTrees.C1PreparedRank72
+public import HTTrees.C1PreparedRank73
+public import HTTrees.C1PreparedRank74
+public import HTTrees.C1PreparedRank75
+public import HTTrees.C1PreparedRank76
+public import HTTrees.C1PreparedRank77
+public import HTTrees.C1PreparedRank78
+public import HTTrees.C1PreparedRank79
+public import HTTrees.C1PreparedRank80
+public import HTTrees.C1PreparedRank81
+public import HTTrees.C1PreparedRank82
+public import HTTrees.C1PreparedRank83
+public import HTTrees.C1PreparedRank84
+public import HTTrees.C1PreparedRank85
+public import HTTrees.C1PreparedRank86
+public import HTTrees.C1PreparedRank87
+public import HTTrees.C1PreparedRank88
+public import HTTrees.C1PreparedRank89
+public import HTTrees.C1PreparedRank90
+public import HTTrees.C1PreparedRank91
+public import HTTrees.C1PreparedRank92
+public import HTTrees.C1PreparedRank93
+public import HTTrees.C1PreparedRank94
+public import HTTrees.C1PreparedRank95
+public import HTTrees.C1PreparedRank96
+public import HTTrees.C1PreparedRank97
+public import HTTrees.C1PreparedRank98
+public import HTTrees.C1PreparedRank99
+public import HTTrees.C1PreparedRank100
+public import HTTrees.C1PreparedRank101
+public import HTTrees.C1PreparedRank102
+public import HTTrees.C1PreparedRank103
+public import HTTrees.C1PreparedRank104
+public import HTTrees.C1PreparedRank105
+public import HTTrees.C1PreparedRank106
+public import HTTrees.C1PreparedRank107
+public import HTTrees.C1PreparedRank108
+public import HTTrees.C1PreparedRank109
+public import HTTrees.C1PreparedRank110
+public import HTTrees.C1PreparedRank111
+public import HTTrees.C1PreparedRank112
+public import HTTrees.C1PreparedRank113
+public import HTTrees.C1PreparedRank114
+public import HTTrees.C1PreparedRank115
+public import HTTrees.C1PreparedRank116
+public import HTTrees.C1PreparedRank117
+public import HTTrees.C1PreparedRank118
+public import HTTrees.C1PreparedRank119
+public import HTTrees.C1PreparedRank120
+public import HTTrees.C1PreparedRank121
+public import HTTrees.C1PreparedRank122
+public import HTTrees.C1PreparedRank123
+public import HTTrees.C1PreparedRank124
+public import HTTrees.C1PreparedRank125
+public import HTTrees.C1PreparedRank126
+public import HTTrees.C1PreparedRank127
+public import HTTrees.C1PreparedRank128
+public import HTTrees.C1PreparedRank129
+public import HTTrees.C1PreparedRank130
+public import HTTrees.C1PreparedRank131
+public import HTTrees.C1PreparedRank132
+public import HTTrees.C1PreparedRank133
+public import HTTrees.C1PreparedRank134
+public import HTTrees.C1PreparedRank135
+public import HTTrees.C1PreparedRank136
+public import HTTrees.C1PreparedRank137
+public import HTTrees.C1PreparedRank138
+public import HTTrees.C1PreparedRank139
+public import HTTrees.C1PreparedRank140
+public import HTTrees.C1PreparedRank141
+public import HTTrees.C1PreparedRank142
+public import HTTrees.C1PreparedRank143
+public import HTTrees.C1PreparedRank144
+public import HTTrees.C1PreparedRank145
+public import HTTrees.C1PreparedRank146
+public import HTTrees.C1PreparedRank147
+public import HTTrees.C1PreparedRank148
+public import HTTrees.C1PreparedRank149
+public import HTTrees.C1PreparedRank150
+public import HTTrees.C1PreparedRank151
+public import HTTrees.C1PreparedRank152
+public import HTTrees.C1PreparedRank153
+public import HTTrees.C1PreparedRank154
+public import HTTrees.C1PreparedRank155
+public import HTTrees.C1PreparedRank156
+public import HTTrees.C1PreparedRank157
+public import HTTrees.C1PreparedRank158
+public import HTTrees.C1PreparedRank159
+public import HTTrees.C1PreparedRank160
+
+@[expose] public section
+
+namespace HTTrees.ForestAnalytic
+
+theorem c1_replay_rank_ge62 (r : ℕ) (hr : 62≤r) :
+    c1ScalarRowReplay (min r 160)=true := by
+  by_cases h : r≤159
+  · rw [min_eq_left (show r≤160 by omega)]
+    interval_cases r
+    · exact c1_rank62_replay_prepared
+    · exact c1_rank63_replay_prepared
+    · exact c1_rank64_replay_prepared
+    · exact c1_rank65_replay_prepared
+    · exact c1_rank66_replay_prepared
+    · exact c1_rank67_replay_prepared
+    · exact c1_rank68_replay_prepared
+    · exact c1_rank69_replay_prepared
+    · exact c1_rank70_replay_prepared
+    · exact c1_rank71_replay_prepared
+    · exact c1_rank72_replay_prepared
+    · exact c1_rank73_replay_prepared
+    · exact c1_rank74_replay_prepared
+    · exact c1_rank75_replay_prepared
+    · exact c1_rank76_replay_prepared
+    · exact c1_rank77_replay_prepared
+    · exact c1_rank78_replay_prepared
+    · exact c1_rank79_replay_prepared
+    · exact c1_rank80_replay_prepared
+    · exact c1_rank81_replay_prepared
+    · exact c1_rank82_replay_prepared
+    · exact c1_rank83_replay_prepared
+    · exact c1_rank84_replay_prepared
+    · exact c1_rank85_replay_prepared
+    · exact c1_rank86_replay_prepared
+    · exact c1_rank87_replay_prepared
+    · exact c1_rank88_replay_prepared
+    · exact c1_rank89_replay_prepared
+    · exact c1_rank90_replay_prepared
+    · exact c1_rank91_replay_prepared
+    · exact c1_rank92_replay_prepared
+    · exact c1_rank93_replay_prepared
+    · exact c1_rank94_replay_prepared
+    · exact c1_rank95_replay_prepared
+    · exact c1_rank96_replay_prepared
+    · exact c1_rank97_replay_prepared
+    · exact c1_rank98_replay_prepared
+    · exact c1_rank99_replay_prepared
+    · exact c1_rank100_replay_prepared
+    · exact c1_rank101_replay_prepared
+    · exact c1_rank102_replay_prepared
+    · exact c1_rank103_replay_prepared
+    · exact c1_rank104_replay_prepared
+    · exact c1_rank105_replay_prepared
+    · exact c1_rank106_replay_prepared
+    · exact c1_rank107_replay_prepared
+    · exact c1_rank108_replay_prepared
+    · exact c1_rank109_replay_prepared
+    · exact c1_rank110_replay_prepared
+    · exact c1_rank111_replay_prepared
+    · exact c1_rank112_replay_prepared
+    · exact c1_rank113_replay_prepared
+    · exact c1_rank114_replay_prepared
+    · exact c1_rank115_replay_prepared
+    · exact c1_rank116_replay_prepared
+    · exact c1_rank117_replay_prepared
+    · exact c1_rank118_replay_prepared
+    · exact c1_rank119_replay_prepared
+    · exact c1_rank120_replay_prepared
+    · exact c1_rank121_replay_prepared
+    · exact c1_rank122_replay_prepared
+    · exact c1_rank123_replay_prepared
+    · exact c1_rank124_replay_prepared
+    · exact c1_rank125_replay_prepared
+    · exact c1_rank126_replay_prepared
+    · exact c1_rank127_replay_prepared
+    · exact c1_rank128_replay_prepared
+    · exact c1_rank129_replay_prepared
+    · exact c1_rank130_replay_prepared
+    · exact c1_rank131_replay_prepared
+    · exact c1_rank132_replay_prepared
+    · exact c1_rank133_replay_prepared
+    · exact c1_rank134_replay_prepared
+    · exact c1_rank135_replay_prepared
+    · exact c1_rank136_replay_prepared
+    · exact c1_rank137_replay_prepared
+    · exact c1_rank138_replay_prepared
+    · exact c1_rank139_replay_prepared
+    · exact c1_rank140_replay_prepared
+    · exact c1_rank141_replay_prepared
+    · exact c1_rank142_replay_prepared
+    · exact c1_rank143_replay_prepared
+    · exact c1_rank144_replay_prepared
+    · exact c1_rank145_replay_prepared
+    · exact c1_rank146_replay_prepared
+    · exact c1_rank147_replay_prepared
+    · exact c1_rank148_replay_prepared
+    · exact c1_rank149_replay_prepared
+    · exact c1_rank150_replay_prepared
+    · exact c1_rank151_replay_prepared
+    · exact c1_rank152_replay_prepared
+    · exact c1_rank153_replay_prepared
+    · exact c1_rank154_replay_prepared
+    · exact c1_rank155_replay_prepared
+    · exact c1_rank156_replay_prepared
+    · exact c1_rank157_replay_prepared
+    · exact c1_rank158_replay_prepared
+    · exact c1_rank159_replay_prepared
+  · rw [min_eq_right (show 160≤r by omega)]
+    exact c1_rank160_replay_prepared
+
+#print axioms c1_replay_rank_ge62
+end HTTrees.ForestAnalytic

@@ -1,0 +1,55 @@
+version: "v0.4"
+project:
+  name: "Intersecting families of independent sets in trees"
+  description: >-
+    On every finite tree, a full vertex star maximizes the size of an intersecting
+    family of independent r-sets whenever r is positive and every inclusion-maximal
+    independent set has size at least 2r. The result includes the boundary 2r = μ(T).
+  authors: ["Qingyong Liu"]
+  responsible_maintainers: ["Qingyong Liu"]
+  license: MIT
+classification:
+  arxiv: ["math.CO"]
+  msc2020: ["05D05", "05C69", "05C05"]
+sources:
+  - title: "Intersecting families of independent sets in trees"
+    authors: ["Qingyong Liu"]
+    type: paper
+    relationship: formalizes
+    location: "https://doi.org/10.5281/zenodo.25363673"
+    note: "Opening theorem, page 1 of v1.1.1, commit f10bd51d6989e0e1b967fb9b44652a244575af74. Version 1.2.0 adds the Lean proof."
+  - title: "Graphs with the Erdős–Ko–Rado property"
+    authors: ["F. C. Holroyd", "J. Talbot"]
+    type: paper
+    relationship: background
+    location: "https://arxiv.org/abs/math/0307073"
+    note: "The size bound for trees is a case of the general graph conjecture."
+status:
+  scope: "All finite nonempty trees, r ≥ 1 and 2r ≤ μ(T). No classification of equality cases."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT and Codex"
+      models: []
+      tool_setup: "AI assistance with mathematical development, Lean coding, verification scripts, review, writing and release preparation. Lean 4.37.0 with pinned Mathlib."
+  notes: "The proof checks its finite certificates in Lean. The accompanying Python checks are separate. Model revisions and costs were not recorded for all stages."
+fidelity:
+  divergences: >-
+    InRange quantifies over all maximal independent sets. The equivalence with the
+    minimum-size condition is proved in HTTrees.inRange_iff. The statement includes
+    feasibility and attainment by a full star. The single intentional challenge
+    placeholder is excluded from proof-side counts.
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Internal AI-assisted review and mechanical checks. No external peer review is claimed."
+alignment:
+  namespace: HTTrees.Palomar
+  statements:
+    - source: "Opening theorem on page 1, expressed as optimality of a full vertex star"
+      lean: HTTrees.Palomar.optimalStar
+      module: Solution
+      status: proved

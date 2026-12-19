@@ -1,0 +1,52 @@
+name: Finite tree verification
+on:
+  push:
+    branches: ['release/v1.2.0']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  certificates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Check the release tree and finite certificates
+        run: |
+          sha256sum --quiet -c SHA256SUMS.txt
+          python3 -B verification/verify_all.py
+  lean:
+    runs-on: ubuntu-latest
+    env:
+      LEAN_NUM_THREADS: "4"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
+        with:
+          lake-package-directory: Lean
+          auto-config: "false"
+          use-mathlib-cache: "true"
+          use-github-cache: "false"
+          build: "true"
+          build-args: "Solution Challenge"
+      - name: Recheck the proof and print the axiom dependencies
+        working-directory: Lean
+        run: |
+          lean --version
+          lake env lean -DwarningAsError=true Solution.lean
+
+  palomar-preflight:
+    uses: PalomarRegistry/PalomarSubmission/.github/workflows/submission.yml@caa497978142027688f3644be6a876fc0a797180
+    with:
+      repository: ${{ github.repository }}
+      commit: ${{ github.sha }}
+      pipeline_commit: caa497978142027688f3644be6a876fc0a797180
+      request_id: htreev120001
+      mode: full
+      execution_profile: palomar-standard-v1
+      options: '{"project_path":"Lean","comparator_config_path":"Lean/comparator.json","authorization_relationship":"I am a responsible author or maintainer"}'

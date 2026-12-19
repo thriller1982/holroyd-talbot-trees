@@ -1,6 +1,8 @@
 # Reproducing the finite checks
 
-This package accompanies Qingyong Liu’s [*Intersecting families of independent sets in trees*](../LaTeX/IntersectingIndependentSetsInTrees.pdf). [Version 1.1.1](https://doi.org/10.5281/zenodo.25363673) retains the [TeX source](../LaTeX/IntersectingIndependentSetsInTrees.tex) and PDF from [v1.0.0](https://doi.org/10.5281/zenodo.25297269).
+For the formal proof of the full theorem, see the [Lean project](../Lean/README.md). The Python checks below can be run independently.
+
+This package accompanies Qingyong Liu’s [*Intersecting families of independent sets in trees*](../LaTeX/IntersectingIndependentSetsInTrees.pdf). [Version 1.2.0](https://doi.org/10.5281/zenodo.25402713) retains the [TeX source](../LaTeX/IntersectingIndependentSetsInTrees.tex) and PDF from [v1.0.0](https://doi.org/10.5281/zenodo.25297269).
 
 The five reports in [v1.1.0](https://doi.org/10.5281/zenodo.25299202) document an AI-assisted internal review. They do not constitute independent human peer review. See the [English verification notes](VERIFICATION-NOTES.md) for what the scripts check, what remains to be reviewed and two optional clarifications.
 

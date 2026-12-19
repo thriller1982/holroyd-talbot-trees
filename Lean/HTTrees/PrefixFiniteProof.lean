@@ -1,0 +1,342 @@
+module
+
+public import HTTrees.PrefixProof.Range060
+public import HTTrees.PrefixProof.Range061
+public import HTTrees.PrefixProof.Range062
+public import HTTrees.PrefixProof.Range063
+public import HTTrees.PrefixProof.Range064
+public import HTTrees.PrefixProof.Range065
+public import HTTrees.PrefixProof.Range066
+public import HTTrees.PrefixProof.Range067
+public import HTTrees.PrefixProof.Range068
+public import HTTrees.PrefixProof.Range069
+public import HTTrees.PrefixProof.Range070
+public import HTTrees.PrefixProof.Range071
+public import HTTrees.PrefixProof.Range072
+public import HTTrees.PrefixProof.Range073
+public import HTTrees.PrefixProof.Range074
+public import HTTrees.PrefixProof.Range075
+public import HTTrees.PrefixProof.Range076
+public import HTTrees.PrefixProof.Range077
+public import HTTrees.PrefixProof.Range078
+public import HTTrees.PrefixProof.Range079
+public import HTTrees.PrefixProof.Range080
+public import HTTrees.PrefixProof.Range081
+public import HTTrees.PrefixProof.Range082
+public import HTTrees.PrefixProof.Range083
+public import HTTrees.PrefixProof.Range084
+public import HTTrees.PrefixProof.Range085
+public import HTTrees.PrefixProof.Range086
+public import HTTrees.PrefixProof.Range087
+public import HTTrees.PrefixProof.Range088
+public import HTTrees.PrefixProof.Range089
+public import HTTrees.PrefixProof.Range090
+public import HTTrees.PrefixProof.Range091
+public import HTTrees.PrefixProof.Range092
+public import HTTrees.PrefixProof.Range093
+public import HTTrees.PrefixProof.Range094
+public import HTTrees.PrefixProof.Range095
+public import HTTrees.PrefixProof.Range096
+public import HTTrees.PrefixProof.Range097
+public import HTTrees.PrefixProof.Range098
+public import HTTrees.PrefixProof.Range100
+public import HTTrees.PrefixProof.Range101
+public import HTTrees.PrefixProof.Range102
+public import HTTrees.PrefixProof.Range103
+public import HTTrees.PrefixProof.Range104
+public import HTTrees.PrefixProof.Range105
+public import HTTrees.PrefixProof.Range106
+public import HTTrees.PrefixProof.Range107
+public import HTTrees.PrefixProof.Range108
+public import HTTrees.PrefixProof.Range109
+public import HTTrees.PrefixProof.Range110
+public import HTTrees.PrefixProof.Range111
+public import HTTrees.PrefixProof.Range112
+public import HTTrees.PrefixProof.Range113
+public import HTTrees.PrefixProof.Range114
+public import HTTrees.PrefixProof.Range115
+public import HTTrees.PrefixProof.Range116
+public import HTTrees.PrefixProof.Range117
+public import HTTrees.PrefixProof.Range118
+public import HTTrees.PrefixProof.Range119
+public import HTTrees.PrefixProof.Range120
+public import HTTrees.PrefixProof.Range121
+public import HTTrees.PrefixProof.Range122
+public import HTTrees.PrefixProof.Range123
+public import HTTrees.PrefixProof.Range124
+public import HTTrees.PrefixProof.Range125
+public import HTTrees.PrefixProof.Range126
+public import HTTrees.PrefixProof.Range127
+public import HTTrees.PrefixProof.Range128
+public import HTTrees.PrefixProof.Range129
+public import HTTrees.PrefixProof.Range130
+public import HTTrees.PrefixProof.Range131
+public import HTTrees.PrefixProof.Range132
+public import HTTrees.PrefixProof.Range133
+public import HTTrees.PrefixProof.Range134
+public import HTTrees.PrefixProof.Range135
+public import HTTrees.PrefixProof.Range136
+public import HTTrees.PrefixProof.Range137
+public import HTTrees.PrefixProof.Range138
+public import HTTrees.PrefixProof.Range139
+public import HTTrees.PrefixProof.Range140
+public import HTTrees.PrefixProof.Range141
+public import HTTrees.PrefixProof.Range142
+public import HTTrees.PrefixProof.Range143
+public import HTTrees.PrefixProof.Range144
+public import HTTrees.PrefixProof.Range145
+public import HTTrees.PrefixProof.Range146
+public import HTTrees.PrefixProof.Range147
+public import HTTrees.PrefixProof.Range148
+public import HTTrees.PrefixProof.Range149
+public import HTTrees.PrefixProof.Range150
+public import HTTrees.PrefixProof.Range151
+public import HTTrees.PrefixProof.Range152
+public import HTTrees.PrefixProof.Range153
+public import HTTrees.PrefixProof.Range154
+public import HTTrees.PrefixProof.Range155
+public import HTTrees.PrefixProof.Range156
+public import HTTrees.PrefixProof.Range157
+public import HTTrees.PrefixProof.Range158
+public import HTTrees.PrefixProof.Range159
+public import HTTrees.PrefixProof.Range160
+public import HTTrees.PrefixProof.Range161
+public import HTTrees.PrefixProof.Range162
+public import HTTrees.PrefixProof.Range163
+public import HTTrees.PrefixProof.Range164
+public import HTTrees.PrefixProof.Range165
+public import HTTrees.PrefixProof.Range166
+public import HTTrees.PrefixProof.Range167
+public import HTTrees.PrefixProof.Range168
+public import HTTrees.PrefixProof.Range169
+public import HTTrees.PrefixProof.Range170
+public import HTTrees.PrefixFiniteExtraProof
+public import Mathlib.Tactic.IntervalCases
+
+@[expose] public section
+
+namespace HTTrees.ForestAnalytic
+
+theorem prefixRankCheck_regular {k a : ℕ} (hk0 : 100 ≤ k) (hk1 : k ≤ 170) (ha : a ≤ 2) :
+    prefixRankCheck k a false = true := by
+  interval_cases a
+  · interval_cases k
+    · exact prefixChecked100_0
+    · exact prefixChecked101_0
+    · exact prefixChecked102_0
+    · exact prefixChecked103_0
+    · exact prefixChecked104_0
+    · exact prefixChecked105_0
+    · exact prefixChecked106_0
+    · exact prefixChecked107_0
+    · exact prefixChecked108_0
+    · exact prefixChecked109_0
+    · exact prefixChecked110_0
+    · exact prefixChecked111_0
+    · exact prefixChecked112_0
+    · exact prefixChecked113_0
+    · exact prefixChecked114_0
+    · exact prefixChecked115_0
+    · exact prefixChecked116_0
+    · exact prefixChecked117_0
+    · exact prefixChecked118_0
+    · exact prefixChecked119_0
+    · exact prefixChecked120_0
+    · exact prefixChecked121_0
+    · exact prefixChecked122_0
+    · exact prefixChecked123_0
+    · exact prefixChecked124_0
+    · exact prefixChecked125_0
+    · exact prefixChecked126_0
+    · exact prefixChecked127_0
+    · exact prefixChecked128_0
+    · exact prefixChecked129_0
+    · exact prefixChecked130_0
+    · exact prefixChecked131_0
+    · exact prefixChecked132_0
+    · exact prefixChecked133_0
+    · exact prefixChecked134_0
+    · exact prefixChecked135_0
+    · exact prefixChecked136_0
+    · exact prefixChecked137_0
+    · exact prefixChecked138_0
+    · exact prefixChecked139_0
+    · exact prefixChecked140_0
+    · exact prefixChecked141_0
+    · exact prefixChecked142_0
+    · exact prefixChecked143_0
+    · exact prefixChecked144_0
+    · exact prefixChecked145_0
+    · exact prefixChecked146_0
+    · exact prefixChecked147_0
+    · exact prefixChecked148_0
+    · exact prefixChecked149_0
+    · exact prefixChecked150_0
+    · exact prefixChecked151_0
+    · exact prefixChecked152_0
+    · exact prefixChecked153_0
+    · exact prefixChecked154_0
+    · exact prefixChecked155_0
+    · exact prefixChecked156_0
+    · exact prefixChecked157_0
+    · exact prefixChecked158_0
+    · exact prefixChecked159_0
+    · exact prefixChecked160_0
+    · exact prefixChecked161_0
+    · exact prefixChecked162_0
+    · exact prefixChecked163_0
+    · exact prefixChecked164_0
+    · exact prefixChecked165_0
+    · exact prefixChecked166_0
+    · exact prefixChecked167_0
+    · exact prefixChecked168_0
+    · exact prefixChecked169_0
+    · exact prefixChecked170_0
+  · interval_cases k
+    · exact prefixChecked100_1
+    · exact prefixChecked101_1
+    · exact prefixChecked102_1
+    · exact prefixChecked103_1
+    · exact prefixChecked104_1
+    · exact prefixChecked105_1
+    · exact prefixChecked106_1
+    · exact prefixChecked107_1
+    · exact prefixChecked108_1
+    · exact prefixChecked109_1
+    · exact prefixChecked110_1
+    · exact prefixChecked111_1
+    · exact prefixChecked112_1
+    · exact prefixChecked113_1
+    · exact prefixChecked114_1
+    · exact prefixChecked115_1
+    · exact prefixChecked116_1
+    · exact prefixChecked117_1
+    · exact prefixChecked118_1
+    · exact prefixChecked119_1
+    · exact prefixChecked120_1
+    · exact prefixChecked121_1
+    · exact prefixChecked122_1
+    · exact prefixChecked123_1
+    · exact prefixChecked124_1
+    · exact prefixChecked125_1
+    · exact prefixChecked126_1
+    · exact prefixChecked127_1
+    · exact prefixChecked128_1
+    · exact prefixChecked129_1
+    · exact prefixChecked130_1
+    · exact prefixChecked131_1
+    · exact prefixChecked132_1
+    · exact prefixChecked133_1
+    · exact prefixChecked134_1
+    · exact prefixChecked135_1
+    · exact prefixChecked136_1
+    · exact prefixChecked137_1
+    · exact prefixChecked138_1
+    · exact prefixChecked139_1
+    · exact prefixChecked140_1
+    · exact prefixChecked141_1
+    · exact prefixChecked142_1
+    · exact prefixChecked143_1
+    · exact prefixChecked144_1
+    · exact prefixChecked145_1
+    · exact prefixChecked146_1
+    · exact prefixChecked147_1
+    · exact prefixChecked148_1
+    · exact prefixChecked149_1
+    · exact prefixChecked150_1
+    · exact prefixChecked151_1
+    · exact prefixChecked152_1
+    · exact prefixChecked153_1
+    · exact prefixChecked154_1
+    · exact prefixChecked155_1
+    · exact prefixChecked156_1
+    · exact prefixChecked157_1
+    · exact prefixChecked158_1
+    · exact prefixChecked159_1
+    · exact prefixChecked160_1
+    · exact prefixChecked161_1
+    · exact prefixChecked162_1
+    · exact prefixChecked163_1
+    · exact prefixChecked164_1
+    · exact prefixChecked165_1
+    · exact prefixChecked166_1
+    · exact prefixChecked167_1
+    · exact prefixChecked168_1
+    · exact prefixChecked169_1
+    · exact prefixChecked170_1
+  · interval_cases k
+    · exact prefixChecked100_2
+    · exact prefixChecked101_2
+    · exact prefixChecked102_2
+    · exact prefixChecked103_2
+    · exact prefixChecked104_2
+    · exact prefixChecked105_2
+    · exact prefixChecked106_2
+    · exact prefixChecked107_2
+    · exact prefixChecked108_2
+    · exact prefixChecked109_2
+    · exact prefixChecked110_2
+    · exact prefixChecked111_2
+    · exact prefixChecked112_2
+    · exact prefixChecked113_2
+    · exact prefixChecked114_2
+    · exact prefixChecked115_2
+    · exact prefixChecked116_2
+    · exact prefixChecked117_2
+    · exact prefixChecked118_2
+    · exact prefixChecked119_2
+    · exact prefixChecked120_2
+    · exact prefixChecked121_2
+    · exact prefixChecked122_2
+    · exact prefixChecked123_2
+    · exact prefixChecked124_2
+    · exact prefixChecked125_2
+    · exact prefixChecked126_2
+    · exact prefixChecked127_2
+    · exact prefixChecked128_2
+    · exact prefixChecked129_2
+    · exact prefixChecked130_2
+    · exact prefixChecked131_2
+    · exact prefixChecked132_2
+    · exact prefixChecked133_2
+    · exact prefixChecked134_2
+    · exact prefixChecked135_2
+    · exact prefixChecked136_2
+    · exact prefixChecked137_2
+    · exact prefixChecked138_2
+    · exact prefixChecked139_2
+    · exact prefixChecked140_2
+    · exact prefixChecked141_2
+    · exact prefixChecked142_2
+    · exact prefixChecked143_2
+    · exact prefixChecked144_2
+    · exact prefixChecked145_2
+    · exact prefixChecked146_2
+    · exact prefixChecked147_2
+    · exact prefixChecked148_2
+    · exact prefixChecked149_2
+    · exact prefixChecked150_2
+    · exact prefixChecked151_2
+    · exact prefixChecked152_2
+    · exact prefixChecked153_2
+    · exact prefixChecked154_2
+    · exact prefixChecked155_2
+    · exact prefixChecked156_2
+    · exact prefixChecked157_2
+    · exact prefixChecked158_2
+    · exact prefixChecked159_2
+    · exact prefixChecked160_2
+    · exact prefixChecked161_2
+    · exact prefixChecked162_2
+    · exact prefixChecked163_2
+    · exact prefixChecked164_2
+    · exact prefixChecked165_2
+    · exact prefixChecked166_2
+    · exact prefixChecked167_2
+    · exact prefixChecked168_2
+    · exact prefixChecked169_2
+    · exact prefixChecked170_2
+
+#print axioms prefixRankCheck_regular
+
+end HTTrees.ForestAnalytic

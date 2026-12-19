@@ -1,0 +1,4 @@
+Lean/.lake/
+Lean/.replay/
+**/__pycache__/
+*.pyc
