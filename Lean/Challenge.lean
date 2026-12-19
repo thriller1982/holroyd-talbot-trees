@@ -32,16 +32,17 @@ noncomputable def star (G : SimpleGraph V) (r : ℕ) (v : V) : Finset (Finset V)
   classical
   exact ((Finset.univ : Finset V).powersetCard r).filter (fun s => Independent G s ∧ v ∈ s)
 
-namespace Palomar
+end HTTrees
+
+namespace HTTrees.Palomar
 
 /-- Some full star is optimal among all intersecting families of
 independent r-sets, including the boundary where 2r equals the
 minimum size of a maximal independent set. -/
-theorem optimalStar {V : Type*} [Fintype V] [DecidableEq V]
+theorem optimalStar.{u} {V : Type u} [finV : Fintype V] [decV : DecidableEq V]
     {G : SimpleGraph V} (hG : G.IsTree) {r : ℕ} (hr : InRange G r) :
     ∃ v : V, UniformIndependent G r (star G r v) ∧ Intersecting (star G r v) ∧
       ∀ F, UniformIndependent G r F → Intersecting F → F.card ≤ (star G r v).card :=
   by sorry
 
-end Palomar
-end HTTrees
+end HTTrees.Palomar
